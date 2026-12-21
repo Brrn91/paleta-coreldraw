@@ -6,11 +6,13 @@ Script em JavaScript para o CorelDRAW que troca as cores de uma arte (por exempl
 
 ## O que ele faz
 
-- Percorre todos os objetos selecionados, incluindo os que estão dentro de grupos.
-- Para cada cor de **preenchimento** e de **contorno**, encontra a cor mais próxima da paleta usando distância perceptual (CIELAB) e aplica essa cor em CMYK.
+- Percorre todos os objetos selecionados, incluindo os que estão dentro de grupos e o conteúdo de PowerClips.
+- Para cada cor de **preenchimento** e de **contorno**, encontra a cor mais próxima da paleta usando a diferença de cor perceptual CIEDE2000 e aplica essa cor em CMYK.
+- A comparação usa a conversão de cor do próprio CorelDRAW (perfil do documento) dos dois lados: a cor original e as cores da paleta são convertidas para RGB pelo Corel antes de comparar, então o resultado bate com o que você vê na tela.
 - Em **degradês**, troca cada cor do degradê pela mais próxima da paleta, sem alterar posições dos nós, ângulo ou tipo do degradê.
 - **Não altera** branco, objetos sem preenchimento/contorno, nem preenchimentos de padrão/textura.
 - Todas as trocas entram em um único passo de desfazer (**Ctrl+Z** desfaz tudo).
+- No fim, mostra um resumo com quantas cores trocaram e quais cores viraram quais cores da paleta (desligável com `MOSTRAR_RESUMO = false` no início do arquivo).
 
 ## Como usar
 
